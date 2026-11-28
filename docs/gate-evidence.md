@@ -20,3 +20,9 @@
 [Ollama з контейнера](../reports/ollama-connectivity.json): qwen2.5:7b знайдена через GET /api/tags; генерація не запускалася. [Читабельний офлайн-звіт](../reports/preparation.html).
 
 GitHub smoke виконаний: [run 46189305436](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46189305436), job daily — success. [Draft PR #1](https://github.com/roman-olshevskiy/paypilot-hw12/pull/1), перевірений commit 84d28ed. [Доказ із логів та метадані артефакту](../reports/github-smoke.json): 20 passed, daily 36 кейсів, set_hash 473130ffc685, unit collection 20/32, «нічого не викликано». Артефакт eval-smoke збережений на 90 днів. Захист main, секрет, daily live та release не налаштовані.
+
+## 2. Локальний daily baseline
+
+29.11.2026 Europe/Kyiv (raw timestamp — UTC). [Запис](../reports/run-20261128T221947Z.json): **36/36 passed**, 0 failed / 0 errors, exit 0; 148.5 с, 36 chat-викликів, 286 123 токени, **$0.0157** за usage. Профіль clean, base.v1, суддя not-used, rubric.v1, set_hash 473130ffc685. Unit-тести manual 20/20 та generated 32/32, exit 0 в обох каталогах. [Лог](../reports/local-daily-baseline.log), [підсумок](../reports/local-baseline-summary.json).
+
+CI-порівняння ще не виконано; live workflow підготовлений локально та очікує налаштування repository secret ANTHROPIC_API_KEY. Результат локального baseline не є доказом зеленого live CI.
