@@ -1,0 +1,57 @@
+{
+  "stage": "offline preparation",
+  "step_tests_passed": 20,
+  "daily": {
+    "cases": 36,
+    "planned_agent_calls": 36,
+    "planned_judge_calls": 0,
+    "set_hash": "473130ffc685"
+  },
+  "release": {
+    "cases": 7,
+    "planned_agent_calls": 41,
+    "planned_judge_calls": 25,
+    "set_hash": "98ca5238d7c8"
+  },
+  "forecast": [
+    3,
+    4
+  ],
+  "paid_calls": 0,
+  "api_keys_in_workflow": false,
+  "protected_sets": [
+    {
+      "path": "sets/l03.jsonl",
+      "sha256": "d2147e382821f542437cea95bffb02732e38a787fa0bf0b9ac5dc2c52e2ffc24"
+    },
+    {
+      "path": "sets/l04.jsonl",
+      "sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710"
+    },
+    {
+      "path": "sets/l05.jsonl",
+      "sha256": "0a38e3092e935040aa335c50f348a2dae0a4789c729c1896dfefd28dca1c8953"
+    },
+    {
+      "path": "sets/l06.jsonl",
+      "sha256": "c6d1ad1a078c72f4db094425357ba006c8c58c1ebe806a39a09ec04e49735ab9"
+    },
+    {
+      "path": "sets/l07.jsonl",
+      "sha256": "b0414ffe14942bf53d64aac75dff3c035c0ffc15b45f1d2c6ca25907b142cafa"
+    },
+    {
+      "path": "sets/l08.jsonl",
+      "sha256": "f36345967416327540b959b8daf89cc90eb91539dc69bfd8ce797a7b3c6b3052"
+    },
+    {
+      "path": "sets/l09_labels.jsonl",
+      "sha256": "8f952fe5dab9f6b91518ceaecf806e67adc1882aba4b2ac8d9edd5a4445eb766"
+    },
+    {
+      "path": "sets/l12.jsonl",
+      "sha256": "813b8b3f067eede05d13545d7555dc5fd3d8079464b2099304513f4231555857"
+    }
+  ],
+  "github_smoke": "pending authorization"
+}

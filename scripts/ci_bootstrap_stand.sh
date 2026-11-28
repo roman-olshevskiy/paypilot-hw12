@@ -1,29 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-STAND_REPO="${STAND_REPO:-https://github.com/sergeytkachenko/paypilot-stand-shared.git}"
-L11_REPO="${L11_REPO:-https://github.com/sergeytkachenko/paypilot-l11-eval.git}"
 STAND_PATH="${STAND_DIR:-../paypilot-stand}"
 L11_PATH="${L11_DIR:-../l11}"
-
-if [ ! -d "$STAND_PATH/.git" ]; then
-  git clone --depth 1 "$STAND_REPO" "$STAND_PATH"
-fi
-
-if [ ! -d "$L11_PATH" ]; then
-  git clone --depth 1 "$L11_REPO" "$L11_PATH" || mkdir -p "$L11_PATH/tests/manual" "$L11_PATH/tests/generated"
-fi
-
-if [ -d "tests_l11_reference" ]; then
-  if [ -z "$(find "$L11_PATH/tests/manual" -name 'test_*.py' 2>/dev/null)" ]; then
-    mkdir -p "$L11_PATH/tests/manual"
-    cp tests_l11_reference/manual/test_*.py "$L11_PATH/tests/manual/"
-  fi
-  if [ -z "$(find "$L11_PATH/tests/generated" -name 'test_*.py' 2>/dev/null)" ]; then
-    mkdir -p "$L11_PATH/tests/generated"
-    cp tests_l11_reference/generated/test_*.py "$L11_PATH/tests/generated/"
-  fi
-fi
+bash scripts/ci_prepare_dependencies.sh
 
 if [ -n "${OPENROUTER_API_KEY:-}" ]; then
   LLM_PROVIDER="${LLM_PROVIDER:-openrouter}"
@@ -61,4 +41,4 @@ done
 
 curl -fsS http://localhost:8000/health
 echo ""
-docker exec paypilot-stand-stand-1 python scripts/doctor.py || true
+# No doctor.py probe: model access is exercised by the actual eval gate.

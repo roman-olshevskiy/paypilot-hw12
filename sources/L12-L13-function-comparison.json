@@ -1,0 +1,37 @@
+{
+  "hw11_commit": "9d65b76",
+  "l13_commit": "1ac75e9",
+  "functions": [
+    {
+      "function": "set_hash",
+      "hw11_sha256": "5899f8a1f977dfc52ecd3dd3d00ba6117447ae625cb3ec401e64c9582479dad0",
+      "l13_sha256": "85df4166271c1d1db2d8b7102b09935cf586014516130f289afa324434d6299e",
+      "identical": false
+    },
+    {
+      "function": "collect_oracles",
+      "hw11_sha256": "b28c5b78b46d299fc2c94f513c369936b0d7406406bec3787e45af01ff2e5016",
+      "l13_sha256": "5229605fe9d35f65b6343ee1fc5cf603b190f1da7eb358a31bfd21af917afced",
+      "identical": false
+    },
+    {
+      "function": "prompt_version",
+      "hw11_sha256": "3af1aff562d85dfa6e64ffba431de7171a990474576e6362dfe51daa96b13bc8",
+      "l13_sha256": "4a7a0014b291a9915463262b5e31864bbbc8138b5b21e5561c28d559e5b42040",
+      "identical": false
+    },
+    {
+      "function": "joint_checks",
+      "hw11_sha256": "542c15067ca3cdb91eb51ee66228844bc98119607adaa2206dcc9cfd9aa6cf25",
+      "l13_sha256": "64df86d4701074b59bf5f7000340eb4a3c025963741d57c59ca35d3314b56c00",
+      "identical": false
+    },
+    {
+      "function": "compare",
+      "hw11_sha256": "5df285a9054ac949bac7e765af972283975c4b743b47e639977ec404fb71e208",
+      "l13_sha256": "a424e8e3f0406ebcd55a65403fd890e0dd21e4814571e8c95e965311637e30ec",
+      "identical": false
+    }
+  ],
+  "decision": "retain L13 implementation and trace/error/token support; validate against original L12 step tests; do not overwrite with older runner"
+}
