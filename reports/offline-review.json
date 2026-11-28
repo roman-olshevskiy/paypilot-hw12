@@ -53,5 +53,11 @@
       "sha256": "813b8b3f067eede05d13545d7555dc5fd3d8079464b2099304513f4231555857"
     }
   ],
-  "github_smoke": "pending authorization"
+  "github_smoke": {
+    "conclusion": "success",
+    "run_id": 46189305436,
+    "commit": "84d28ed",
+    "step_tests_passed": 20,
+    "artifact": "eval-smoke"
+  }
 }

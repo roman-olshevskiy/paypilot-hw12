@@ -19,4 +19,4 @@
 
 [Ollama з контейнера](../reports/ollama-connectivity.json): qwen2.5:7b знайдена через GET /api/tags; генерація не запускалася. [Читабельний офлайн-звіт](../reports/preparation.html).
 
-GitHub smoke ще не виконаний: потрібен дозвіл на початкову публікацію source main і робочої гілки. Захист main, секрет, daily live та release не налаштовані.
+GitHub smoke виконаний: [run 46189305436](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46189305436), job daily — success. [Draft PR #1](https://github.com/roman-olshevskiy/paypilot-hw12/pull/1), перевірений commit 84d28ed. [Доказ із логів та метадані артефакту](../reports/github-smoke.json): 20 passed, daily 36 кейсів, set_hash 473130ffc685, unit collection 20/32, «нічого не викликано». Артефакт eval-smoke збережений на 90 днів. Захист main, секрет, daily live та release не налаштовані.
