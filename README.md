@@ -4,7 +4,8 @@
 
 - [Поточні докази та прогноз](docs/gate-evidence.md).
 - [Інтеграція L12/L13](docs/integration-notes.md).
-- [Офлайн-тести та dry-run](reports/preparation.html).
+- [Поточні результати](reports/test-report.html).
+- [Початкові офлайн-тести та dry-run](reports/preparation.html).
 - [Оригінальний README L13](sources/L13-README.md).
 
 ## Локальна офлайн-перевірка

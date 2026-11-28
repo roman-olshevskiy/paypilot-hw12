@@ -1,61 +1,59 @@
 # CI Quality Gate · Докази
 
-Дата: 29.11.2026 · Мандат: Ship it · Статус: зелений daily у CI; D19 і захист main ще не перевірені.
+29.11.2026 · Ship it. **Daily зелений; ДЗ ще не готове до здачі:** захист main, D19 та release dispatch не перевірені.
 
-## Прогноз до першого smoke
+## Прогноз
 
-| Оцінка | Прогноз | Результат |
-| --- | ---: | --- |
-| Кроків workflow до червоного PR | 3 | D19 PR ще не відкритий |
-| Із шести полів збіжаться local/CI | 4 | 5; відрізняється elapsed, що допустимо |
-
-Прогноз зафіксований комітом e2a95c6 до CI smoke. Це початкова оцінка, не аудит попередніх звітів.
+Зафіксований до smoke комітом e2a95c6: **3 кроки** до червоного PR і **4 збіги** полів local/CI. Фактично збіглися **5 із 6**, відрізняється elapsed; кількість кроків до D19 ще не виміряна.
 
 ## 1. Smoke і daily
 
-[PR #1](https://github.com/roman-olshevskiy/paypilot-hw12/pull/1), [smoke run](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46189305436), [live daily run](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46196654933). Live commit 4cd9557: daily success; release/deploy Skipped на pull_request.
+[PR #1](https://github.com/roman-olshevskiy/paypilot-hw12/pull/1) · [smoke success](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46189305436) · [live daily success](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46196654933), commit 4cd9557.
 
-Workflow має daily на PR, release на workflow_dispatch/release-гілку та deploy з needs: release. Eval-крок спирається на exit code, без continue-on-error та || true; reports завантажуються if:always з retention 90 днів. Єдиний Repository secret — ANTHROPIC_API_KEY агента. Секретів зовнішнього судді немає, self-hosted runner не підключений. Це не доказ ще не налаштованого Branch Protection.
+Daily запускається на PR; release — вручну/з release-гілки, deploy має needs:release. Eval повертає власний exit code без continue-on-error чи маскування. Upload працює if:always, retention 90 днів. Є лише ключ агента Anthropic; зовнішнього judge-сервісу та self-hosted runner немає. На PR release/deploy отримали Skipped.
 
-[20 офлайн-тестів](../reports/offline-step-tests.xml) зелені. [Daily dry-run](../reports/dry-run-daily.log): 36 кейсів, runs:5 0, judge 0, unit collection manual 20 / generated 32. [Інтеграція L12/L13](integration-notes.md) документує upstream-зміни набору й відсутність reference fallback.
+[Офлайн-тести](../reports/offline-step-tests.xml): 20/20. [Daily dry-run](../reports/dry-run-daily.log): 36 кейсів, judge 0, runs:5 0. [Походження коду й набору](integration-notes.md); reference fallback прибрано.
 
-## 2. Локальний baseline та CI
+## 2. Local проти CI
 
-[Локальний JSON](../reports/run-20261128T221947Z.json) · [CI JSON](../reports/ci/46196654933/run-20261128T222707Z.json) · [compare](../reports/local-ci-comparison.log), exit 0 / COMPARABLE.
+[Local JSON](../reports/run-20261128T221947Z.json) · [CI JSON](../reports/ci/46196654933/run-20261128T222707Z.json) · [compare](../reports/local-ci-comparison.log): COMPARABLE, exit 0, змінених вердиктів немає.
 
-| Поле | Локально | CI | Збігається |
-| --- | --- | --- | --- |
-| prompt_version | base.v1 | base.v1 | так |
-| set_hash | 473130ffc685 | 473130ffc685 | так |
-| profile | clean | clean | так |
-| judge_model | not-used | not-used | так |
-| rubric_version | rubric.v1 | rubric.v1 | так |
-| elapsed | 148.5 | 133.4 | ні — час є результатом |
+| Поле | Local | CI |
+| --- | --- | --- |
+| prompt_version | base.v1 | base.v1 |
+| set_hash | 473130ffc685 | 473130ffc685 |
+| profile | clean | clean |
+| judge_model | not-used | not-used |
+| rubric_version | rubric.v1 | rubric.v1 |
+| elapsed, с | 148.5 | 133.4 |
 
-Обидва прогони: **36/36**, 0 failed / 0 errors; unit-тести 20/20 та 32/32, обидва exit 0. Змінених вердиктів немає. Local: 286 123 токени, $0.0157; CI: 293 229, $0.0158. Однакові умови не гарантують однакових токенів чи тривалості.
+Обидва: **36/36**, 0 failed/errors; unit-тести manual **20/20**, generated **32/32**, exit 0. Збіглися всі п’ять умов; elapsed — результат, не умова. CI артефакт eval-report ID 15284201632 скопійовано в reports/ci/46196654933 разом із трейсами.
 
-Артефакт eval-report ID 15284201632 завантажено; його копія в reports/ci/46196654933 зберігає JSON і трейси. [Метадані smoke](../reports/github-smoke.json) підтверджують попередній безкоштовний запуск, не підміняють live-доказ.
+## 3. D19 і захист main
 
-## 3. Червоний PR і захист
+**Очікується:** merge PR #1 → required daily + no admin bypass → test/d19 від main → FAIL конкретного кейса й blocked merge → закриття PR без злиття. Артефакт треба зберегти; D19 не має потрапити в main. Наявний зелений CI цього ще не доводить.
 
-Ще не виконано. Після merge ci/eval-gate: зробити daily обов’язковим для main із забороною admin bypass; від main створити test/d19, змінити лише DEFECTS: D19, перевірити конкретний FAIL DIS-006 та blocked merge, зберегти артефакт і закрити PR без merge. D19 не має потрапити в main.
+## 4. Release у периметрі
 
-## 4. Локальний release і CI-периметр
+[Release JSON](../reports/release/run-20261128T222311Z.json) · [лог](../reports/release/local-release.log) · [тег/digest Ollama](../reports/ollama-connectivity.json).
 
-[Release JSON](../reports/release/run-20261128T222311Z.json): **6/7**, 1 failed, 0 errors, exit 1; **477.4 с**, 41 chat-виклик, 370 327 токенів агента, **$0.0243**. Judge_model — **qwen2.5:7b** через локальну Ollama. [Тег/digest](../reports/ollama-connectivity.json), [лог](../reports/release/local-release.log). Unit-тести 20/20 та 32/32, обидва exit 0.
+Результат **6/7**, 1 failed, 0 errors, exit 1; **477.4 с**, 41 chat-виклик. Judge_model **qwen2.5:7b**, п’ять HUM отримали PASS. **ORD-001 FAIL:** expected [check_limits], called [get_account, check_limits]. Unit-тести 20/20 та 32/32, exit 0. Набір не правили, прогін не повторювали.
 
-Усі п’ять HUM-кейсів отримали PASS від judge. ORD-001 лишився FAIL: expected [check_limits], called [get_account, check_limits]. Червоне не виправлялося зміною набору чи повторним запуском. Локальний тег підтверджує маршрут, не калібрування: висновок ДЗ9 про недостатню автономну надійність не скасований.
+[Обмеження judge](gate-policy.md#межі-довіри): dry-run planned 25 не є виміряною кількістю оцінювань; код оцінює останню відповідь кожного HUM-кейса. Локальний тег не доводить точність. Окремий GitHub release dispatch із failure та deploy Skipped ще потрібний; Skipped на PR перевіряє тільки тригер.
 
-Dry-run показує 25 planned judge calls; код оцінює останню відповідь кожного з п’яти HUM-кейсів, а не всі повтори. Це висновок зі статичного шляху виконання, не інструментальний замір Ollama. Кіт не валідує дослівність цитати judge. Ці обмеження наведені в політиці.
+## 5. Ціна, політика й декларація
 
-Окремий workflow_dispatch release у GitHub ще потрібен: без локальної Ollama має дати failure, deploy — Skipped. Нинішній Skipped на PR доводить лише умову тригера.
+| Прогін | Токени агента | Usage, USD |
+| --- | ---: | ---: |
+| Local daily | 286 123 | 0.0157 |
+| CI daily | 293 229 | 0.0158 |
+| Local release | 370 327 | 0.0243 |
+| **Разом** | **949 679** | **0.0558** |
 
-## 5. Ціна, політика та декларація
+[Облік](../reports/execution-summary.json): 113 chat-викликів. Фінальна звірка кабінету — після решти прогонів. Ollama без API-оплати; обладнання, електрика й час людини не оцінені.
 
-[Підсумок usage](../reports/execution-summary.json): **$0.0558**, 113 chat-викликів, 949 679 токенів агента для local daily + CI daily + local release. Всі три спроби враховані, повторів заради зеленого score не було. Остаточна звірка кабінету — після D19 та release dispatch. Ollama не має API-оплати, обладнання/електрика не оцінювались. Час людини не засікався.
+[Policy v1](gate-policy.md) — proposed; [v0](gate-policy.v0.md) — superseded через спільний token-ліміт для різних шарів. Автоматичного cost-job немає.
 
-[Gate Policy v1](gate-policy.md) — дев’ять рядків, proposed. [Початкова чернетка v0](gate-policy.v0.md) — superseded: єдиний daily-derived token-ліміт не підходив довшому release; тепер бюджети окремі. Автоматичного cost-job немає, правило ручне. Якісний FAIL ORD-001 лишається.
+**Декларація AI:** асистент підготував workflow, bootstrap, аналіз і політику. Критерії рев’ю: exit-code gate, тригери/needs, периметр, походження входів і незмінність raw. Переписано reference fallback на pinned ДЗ10, прибрано платний doctor probe, задано Anthropic і розділено token-бюджети.
 
-**Декларація AI:** асистент підготував workflow, pinned bootstrap, аналіз доказів і політику. Критерії рев’ю: відсутність live-викликів у smoke, exit-code gate без маскування, правильні тригери/needs, походження кейсів, локальний маршрут judge та незмінність raw. Переписано reference-fallback на власні зафіксовані тести ДЗ10, прибрано платний doctor probe, уточнено пріоритет Anthropic та token-пороги за шарами.
-
-**Готовність до каскаду ще не підтверджена:** залишилися Branch Protection, закритий D19 PR з blocked merge, release dispatch/deploy Skipped, остаточна звірка й merge документації. Репозиторії попередніх ДЗ та вимірювані входи не змінювалися.
+**До готовності L14:** required check, D19 blocked PR/артефакт, release dispatch, фінальний білінг і merge документації.

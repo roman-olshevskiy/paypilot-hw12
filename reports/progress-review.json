@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "local_links_checked": 23,
+  "local_links_checked": 24,
   "issues": [],
   "dataset_and_runner_unchanged_from_l13": true,
   "live_ci_commit": "4cd9557",
@@ -14,5 +14,13 @@
     "release workflow_dispatch with deploy skipped",
     "final billing and docs PR"
   ],
-  "policy_status": "proposed"
+  "policy_status": "proposed",
+  "editorial_review": {
+    "gate_evidence_words": 517,
+    "gate_policy_words": 431,
+    "raw_json_and_traces_verified_unchanged": 83,
+    "course_materials_unchanged": true,
+    "plan_rewritten_to_remove_stale_statuses": true,
+    "paid_reruns": 0
+  }
 }
