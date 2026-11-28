@@ -1,6 +1,6 @@
 # ДЗ12 · CI Quality Gate + Gate Policy
 
-Етап: безкоштовна підготовка; live-виклики ще не дозволені для цього ДЗ.
+Етап: local/CI daily та локальний release виконані; D19 і захист main ще попереду.
 
 - [Поточні докази та прогноз](docs/gate-evidence.md).
 - [Інтеграція L12/L13](docs/integration-notes.md).
@@ -26,6 +26,8 @@ docker compose run --rm -e SET=l03 -e GATE=daily eval --dry-run
 docker compose run --rm -e SET=l03 -e GATE=release eval --dry-run
 ```
 
-Поточний workflow — лише smoke, без ключів і без запуску агента. Це проміжний етап, не фінальний daily/release gate. Звичайний запуск eval без --dry-run звертається до моделі й поки не виконується.
+Поточний workflow має daily/release/deploy. Звичайний eval та CI daily звертаються до платної моделі агента; dry-run і step-тести не викликають її. Release використовує локального суддю, але агент залишається платним.
 
-CI-скрипт ci_prepare_dependencies.sh призначений для нового workspace: він відмовляється змінювати наявні каталоги. ci_bootstrap_stand.sh буде потрібний лише для погодженого live-етапу; локально поверх робочого стенду його не запускати, бо він створює .env.
+CI-скрипт ci_prepare_dependencies.sh призначений для нового workspace: він відмовляється змінювати наявні каталоги. ci_bootstrap_stand.sh використовується live CI; локально поверх робочого стенду його не запускати, бо він створює .env.
+
+[Gate Policy](docs/gate-policy.md) · [Поточні витрати](reports/execution-summary.json). Для live CI потрібен Repository secret ANTHROPIC_API_KEY, локальна .env з ключами не комітиться.

@@ -1,0 +1,23 @@
+{
+  "status": "daily local and CI plus local release complete; D19 and protection pending",
+  "provider": "anthropic",
+  "agent_model": "claude-haiku-5-5",
+  "run_files": [
+    "reports/run-20261128T221947Z.json",
+    "reports/ci/46196654933/run-20261128T222707Z.json",
+    "reports/release/run-20261128T222311Z.json"
+  ],
+  "usage_sum_usd": 0.0558,
+  "agent_calls": 113,
+  "tokens_total": 949679,
+  "authorized_total_limit_usd": 0.2,
+  "billing_reconciliation": "pending completion of HW12",
+  "release_judge": "qwen2.5:7b",
+  "release_result": {
+    "passed": 6,
+    "failed": 1,
+    "errors": 0,
+    "failed_case": "ORD-001"
+  },
+  "judge_calls_note": "25 is dry-run planned count; static runner path performs one evaluation per HUM case (5); request count not instrumented"
+}
