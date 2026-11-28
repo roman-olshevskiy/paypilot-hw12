@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+: "${ANTHROPIC_API_KEY:?Set the ANTHROPIC_API_KEY repository secret before running the live gate}"
+
 STAND_PATH="${STAND_DIR:-../paypilot-stand}"
 L11_PATH="${L11_DIR:-../l11}"
 bash scripts/ci_prepare_dependencies.sh

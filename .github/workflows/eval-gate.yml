@@ -3,6 +3,15 @@ name: eval-gate
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      layer:
+        description: Quality gate layer
+        required: true
+        default: daily
+        type: choice
+        options: [daily, release]
+  push:
+    branches: [release]
 
 permissions:
   contents: read
@@ -12,30 +21,73 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
   SET: l03
-  GATE: daily
-  PROFILE: clean
-  DEFECTS: ""
+  LLM_PROVIDER: anthropic
+  LLM_MODEL: claude-haiku-5-5
 
 jobs:
   daily:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'daily')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    env:
+      GATE: daily
+      PROFILE: clean
+      DEFECTS: ""
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare pinned dependencies (no stand startup)
-        run: bash scripts/ci_prepare_dependencies.sh
-      - name: Build offline eval image
-        run: docker compose build eval
+      - name: Bootstrap pinned PayPilot stand
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: bash scripts/ci_bootstrap_stand.sh
       - name: Offline step tests
-        run: docker compose run --rm --entrypoint pytest eval tests -q --junitxml=/course/solutions/evals/reports/smoke-step-tests.xml
-      - name: Smoke check (--dry-run; no model calls)
+        run: docker compose run --rm --entrypoint pytest eval tests -q --junitxml=/course/solutions/evals/reports/ci-step-tests.xml
+      - name: Smoke check (--dry-run)
         run: docker compose run --rm eval --dry-run
-      - name: Upload smoke evidence
+      - name: Run eval gate (daily)
+        run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS eval
+      - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: eval-smoke
+          name: eval-report
           path: reports/
           retention-days: 90
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'release')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GATE: release
+      PROFILE: clean
+      DEFECTS: ""
+      JUDGE_BACKEND: ollama
+      JUDGE_MODEL: qwen2.5:7b
+      OLLAMA_URL: http://host.docker.internal:11434
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap pinned PayPilot stand
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: bash scripts/ci_bootstrap_stand.sh
+      - name: Run eval gate (release)
+        run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS -e JUDGE_BACKEND -e JUDGE_MODEL -e OLLAMA_URL eval
+      - name: Upload release report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-release
+          path: reports/
+          retention-days: 90
+          if-no-files-found: error
+
+  deploy:
+    needs: release
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deployment gate demonstration
+        run: echo "Release gate passed; deployment would be allowed."
