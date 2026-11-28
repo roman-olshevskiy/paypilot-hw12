@@ -1,31 +1,31 @@
-# PayPilot Eval Gate Kit (L13)
+# ДЗ12 · CI Quality Gate + Gate Policy
 
-Кіт лабораторної L13 («Quality gate у GitHub Actions») поверх контуру оцінювання PayPilot (`run_eval.py`).
+Етап: безкоштовна підготовка; live-виклики ще не дозволені для цього ДЗ.
 
-## Швидкий старт локально
+- [Поточні докази та прогноз](docs/gate-evidence.md).
+- [Інтеграція L12/L13](docs/integration-notes.md).
+- [Офлайн-тести та dry-run](reports/preparation.html).
+- [Оригінальний README L13](sources/L13-README.md).
 
-Поруч із цим каталогом мають лежати:
-- `../paypilot-stand` (`sergeytkachenko/paypilot-stand-shared`, коміт `74f1995`)
-- `../l11` (`sergeytkachenko/paypilot-l11-eval` із вашими тестами або тестами з `tests_l11_reference/`)
+## Локальна офлайн-перевірка
 
-```bash
-cp .env.example .env
-docker compose run --rm --entrypoint pytest eval tests -q
-docker compose run --rm eval --dry-run
-docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean eval
-docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS=D19 eval
+Потрібні Docker, стендовий код 74f1995 та ДЗ10 fb90dde. У локальній ігнорованій .env:
+
+```dotenv
+STAND_DIR=../paypilot-stand-shared
+L11_DIR=../paypilot-hw10
+JUDGE_BACKEND=ollama
+JUDGE_MODEL=qwen2.5:7b
+OLLAMA_URL=http://host.docker.internal:11434
 ```
 
-На macOS / Linux можна також використовувати `Makefile`: `make dry-run`, `make eval SET=l03`, `make compare A=... B=...`.
+```powershell
+docker compose build eval
+docker compose run --rm --entrypoint pytest eval tests -q
+docker compose run --rm -e SET=l03 -e GATE=daily eval --dry-run
+docker compose run --rm -e SET=l03 -e GATE=release eval --dry-run
+```
 
-## Структура та інтеграція в CI
+Поточний workflow — лише smoke, без ключів і без запуску агента. Це проміжний етап, не фінальний daily/release gate. Звичайний запуск eval без --dry-run звертається до моделі й поки не виконується.
 
-- `.github/workflows/eval-gate.yml` — двошаровий workflow (`daily` на PR, `release` на `workflow_dispatch` / `push` у `release`, залежний `deploy`).
-- `scripts/ci_bootstrap_stand.sh` — піднімає стенд і тести L11 у GitHub Actions.
-- `reports/run-*.json` та `reports/traces/` — звіти прогонів із шістьма полями порівнянності (`prompt_version`, `set_hash`, `profile`, `judge_model`, `rubric_version`, `elapsed`) і трейсами кейсів.
-- `evals/gate_reference/` — запасний еталонний пакет (`report-green.json`, `report-red.json`, `report-release.json`, `eval-gate.yml`, `gate-policy.reference.md`).
-- `ci-quality-gate.template.md` — шаблон артефакту L13 (Частина A → `docs/gate-evidence.md`, Частина B → `docs/gate-policy.md`).
-
-## Release-шар і права доступу
-
-На безкоштовному тарифі GitHub захист гілки працює в публічному репозиторії. З міркувань безпеки не підключайте `self-hosted` runner до публічного репозиторію: релізний прогін із локальним суддею (`JUDGE_BACKEND=ollama JUDGE_MODEL=qwen2.5:7b`) виконуйте локально в периметрі (`make release`), а в публічному CI використовуйте `workflow_dispatch` (`layer=release`) із залежним job'ом `deploy` (`needs: release`). У приватному репозиторії організації `release` запускається на `runs-on: self-hosted`.
+CI-скрипт ci_prepare_dependencies.sh призначений для нового workspace: він відмовляється змінювати наявні каталоги. ci_bootstrap_stand.sh буде потрібний лише для погодженого live-етапу; локально поверх робочого стенду його не запускати, бо він створює .env.
