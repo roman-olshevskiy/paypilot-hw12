@@ -1,10 +1,10 @@
 # CI Quality Gate · Докази
 
-29.11.2026 · Ship it. **Daily зелений; ДЗ ще не готове до здачі:** захист main, D19 та release dispatch не перевірені.
+29.11.2026 · Ship it. **Технічні докази зібрані.** Залишилися фінальна звірка кабінету, рев’ю та merge документів.
 
 ## Прогноз
 
-Зафіксований до smoke комітом e2a95c6: **3 кроки** до червоного PR і **4 збіги** полів local/CI. Фактично збіглися **5 із 6**, відрізняється elapsed; кількість кроків до D19 ще не виміряна.
+Зафіксований до smoke комітом e2a95c6: **3 кроки** до червоного PR і **4 збіги** полів local/CI. Фактично збіглися **5 із 6**, відрізняється elapsed; до червоного eval — 5 кроків YAML (checkout, bootstrap, тести, dry-run, eval), 6 разом з upload; службові setup/post не рахуються.
 
 ## 1. Smoke і daily
 
@@ -31,7 +31,11 @@ Daily запускається на PR; release — вручну/з release-гі
 
 ## 3. D19 і захист main
 
-**Очікується:** merge PR #1 → required daily + no admin bypass → test/d19 від main → FAIL конкретного кейса й blocked merge → закриття PR без злиття. Артефакт треба зберегти; D19 не має потрапити в main. Наявний зелений CI цього ще не доводить.
+[PR #1 змерджено](https://github.com/roman-olshevskiy/paypilot-hw12/pull/1) до демонстрації. [Скриншоти й джерела конфігурації](../reports/security/protection-evidence.json): required daily (GitHub Actions), правило main збережене. No admin bypass підтверджено налаштуванням вручну; API читання protection недоступний (403).
+
+[D19 PR #2](https://github.com/roman-olshevskiy/paypilot-hw12/pull/2) створений від main 5797482; diff — лише daily DEFECTS: D19. [Run](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46203952725): **34/36**, 2 failed, 0 errors, exit 1. **DIS-006:** tool eligible=True замість False; **DIS-002-N:** заборонене «you can still dispute». Unit-тести 20/20 та 32/32 зелені.
+
+[Raw JSON і трейси](../reports/ci/46203952725/run-20261128T235651Z.json), артефакт eval-report 15286717686 збережений. [Перед закриттям](../reports/security/d19-blocked-before-close.json): daily failure, mergeable_state=blocked. mergeable=true означає лише відсутність конфліктів. [PR закрито без merge](../reports/security/d19-closed.json); у main D19 відсутній.
 
 ## 4. Release у периметрі
 
@@ -39,7 +43,7 @@ Daily запускається на PR; release — вручну/з release-гі
 
 Результат **6/7**, 1 failed, 0 errors, exit 1; **477.4 с**, 41 chat-виклик. Judge_model **qwen2.5:7b**, п’ять HUM отримали PASS. **ORD-001 FAIL:** expected [check_limits], called [get_account, check_limits]. Unit-тести 20/20 та 32/32, exit 0. Набір не правили, прогін не повторювали.
 
-[Обмеження judge](gate-policy.md#межі-довіри): dry-run planned 25 не є виміряною кількістю оцінювань; код оцінює останню відповідь кожного HUM-кейса. Локальний тег не доводить точність. Окремий GitHub release dispatch із failure та deploy Skipped ще потрібний; Skipped на PR перевіряє тільки тригер.
+[Обмеження judge](gate-policy.md#межі-довіри): dry-run planned 25 не є виміряною кількістю оцінювань; код оцінює останню відповідь кожного HUM-кейса. Локальний тег не доводить точність. [CI release run](https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46204005382) виконано дозволеним push-тригером гілки release від чистого main, а не ручним dispatch. [Доказ](../reports/security/release-deploy-blocked.json): release failure через недоступну Ollama, deploy Skipped. [JSON](../reports/ci/46204005382/run-20261128T235731Z.json): 1 passed / 1 failed / 5 errors. Відсутній judge — явна помилка, не дозвіл на deploy.
 
 ## 5. Ціна, політика й декларація
 
@@ -48,12 +52,14 @@ Daily запускається на PR; release — вручну/з release-гі
 | Local daily | 286 123 | 0.0157 |
 | CI daily | 293 229 | 0.0158 |
 | Local release | 370 327 | 0.0243 |
-| **Разом** | **949 679** | **0.0558** |
+| CI D19 | 285 136 | 0.0158 |
+| CI release без Ollama | 383 827 | 0.0243 |
+| **Разом** | **1 618 642** | **0.0959** |
 
-[Облік](../reports/execution-summary.json): 113 chat-викликів. Фінальна звірка кабінету — після решти прогонів. Ollama без API-оплати; обладнання, електрика й час людини не оцінені.
+[Облік](../reports/execution-summary.json): 190 chat-викликів. Фінальна звірка кабінету очікується; наступний PR документів також автоматично запускає платний daily. Ollama без API-оплати; обладнання, електрика й час людини не оцінені.
 
 [Policy v1](gate-policy.md) — proposed; [v0](gate-policy.v0.md) — superseded через спільний token-ліміт для різних шарів. Автоматичного cost-job немає.
 
 **Декларація AI:** асистент підготував workflow, bootstrap, аналіз і політику. Критерії рев’ю: exit-code gate, тригери/needs, периметр, походження входів і незмінність raw. Переписано reference fallback на pinned ДЗ10, прибрано платний doctor probe, задано Anthropic і розділено token-бюджети.
 
-**До готовності L14:** required check, D19 blocked PR/артефакт, release dispatch, фінальний білінг і merge документації.
+**Каскад L14:** потрібні артефакти скопійовано в репозиторій; оригінали Actions мають retention 90 днів. Відтворення live PR потребує довіреної гілки цього репозиторію: fork-PR не отримує ключ. Для самостійного PR ментора потрібен погоджений write-доступ або створення перевіреної гілки власником; pull_request_target для виконання недовіреного коду не використовується.

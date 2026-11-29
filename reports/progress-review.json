@@ -1,26 +1,26 @@
 {
   "date": "2026-11-29",
-  "local_links_checked": 24,
+  "local_links_checked": 40,
   "issues": [],
-  "dataset_and_runner_unchanged_from_l13": true,
-  "live_ci_commit": "4cd9557",
-  "local_ci_matching_fields": 5,
-  "elapsed_difference_expected": true,
-  "usage_sum_usd": 0.0558,
-  "remaining_steps": [
-    "merge initial live gate PR",
-    "required check and no admin bypass",
-    "D19 blocked PR and close without merge",
-    "release workflow_dispatch with deploy skipped",
-    "final billing and docs PR"
-  ],
-  "policy_status": "proposed",
-  "editorial_review": {
-    "gate_evidence_words": 517,
-    "gate_policy_words": 431,
-    "raw_json_and_traces_verified_unchanged": 83,
-    "course_materials_unchanged": true,
-    "plan_rewritten_to_remove_stale_statuses": true,
-    "paid_reruns": 0
-  }
+  "runner_dataset_workflow_unchanged_from_green_main": true,
+  "d19": {
+    "passed": 34,
+    "failed": 2,
+    "errors": 0,
+    "blocked_before_close": true,
+    "closed_without_merge": true,
+    "main_defects_empty": true
+  },
+  "ci_release": {
+    "passed": 1,
+    "failed": 1,
+    "errors": 5,
+    "deploy": "skipped",
+    "trigger": "push release branch"
+  },
+  "usage_core_runs_usd": 0.0959,
+  "core_agent_calls": 190,
+  "billing": "pending final publication CI; avoid another paid CI just to update the ledger",
+  "branch_protection_administration_read": "403; screenshots/user confirmation plus runtime blocked test",
+  "policy_status": "proposed"
 }

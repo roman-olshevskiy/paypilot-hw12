@@ -1,0 +1,37 @@
+{
+  "run_url": "https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46189305436",
+  "pr_url": "https://github.com/roman-olshevskiy/paypilot-hw12/pull/1",
+  "head_sha": "84d28edb6299c53feccf90deaa06ed1e4c3453c4",
+  "job_id": 141116234455,
+  "conclusion": "success",
+  "mode": "offline smoke; no secrets and no model calls",
+  "log_excerpt": [
+    "2026-11-28T21:00:37.9254501Z 20 passed in 0.11s",
+    "2026-11-28T21:00:38.3944652Z SET l03  GATE daily  set_hash 473130ffc685",
+    "2026-11-28T21:00:38.3946247Z l03        36     36        0     36      0",
+    "2026-11-28T21:00:38.3946817Z разом      36     36        0     36      0",
+    "2026-11-28T21:00:39.0272145Z unit-тести L11: manual — 20, generated — 32",
+    "2026-11-28T21:00:39.0273183Z нічого не викликано"
+  ],
+  "artifacts": [
+    {
+      "id": 15280863301,
+      "name": "eval-smoke",
+      "size_in_bytes": 4031,
+      "url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw12/actions/artifacts/15280863301",
+      "archive_download_url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw12/actions/artifacts/15280863301/zip",
+      "expired": false,
+      "created_at": "2026-11-28T21:00:40Z",
+      "expires_at": "2027-02-26T21:00:22Z",
+      "updated_at": "2026-11-28T21:00:40Z",
+      "digest": "sha256:83a8086606a7f8f6ef050f2587806cf2aa446387d8d0075dace3d40b203003b6",
+      "workflow_run": {
+        "id": 46189305436,
+        "repository_id": 1475977769,
+        "head_repository_id": 1475977769,
+        "head_branch": "ci/eval-gate",
+        "head_sha": "84d28edb6299c53feccf90deaa06ed1e4c3453c4"
+      }
+    }
+  ]
+}

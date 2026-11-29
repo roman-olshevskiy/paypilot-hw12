@@ -1,6 +1,6 @@
 # ДЗ12 · CI Quality Gate + Gate Policy
 
-Етап: local/CI daily та локальний release виконані; D19 і захист main ще попереду.
+Етап: live daily, заблокований D19 PR та release/deploy перевірені; фінальні документи й білінг у роботі.
 
 - [Поточні докази та прогноз](docs/gate-evidence.md).
 - [Інтеграція L12/L13](docs/integration-notes.md).
