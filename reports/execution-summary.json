@@ -34,5 +34,6 @@
     "branch": "release",
     "release": "failure",
     "deploy": "skipped"
-  }
+  },
+  "accounting_scope": "five core measurement runs only; final publication CI and account reconciliation are recorded in the final PR description"
 }
