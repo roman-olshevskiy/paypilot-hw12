@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "local_links_checked": 40,
+  "issues": [],
+  "runner_dataset_workflow_unchanged_from_green_main": true,
+  "d19": {
+    "passed": 34,
+    "failed": 2,
+    "errors": 0,
+    "blocked_before_close": true,
+    "closed_without_merge": true,
+    "main_defects_empty": true
+  },
+  "ci_release": {
+    "passed": 1,
+    "failed": 1,
+    "errors": 5,
+    "deploy": "skipped",
+    "trigger": "push release branch"
+  },
+  "usage_core_runs_usd": 0.0959,
+  "core_agent_calls": 190,
+  "billing": "pending final publication CI; avoid another paid CI just to update the ledger",
+  "branch_protection_administration_read": "403; screenshots/user confirmation plus runtime blocked test",
+  "policy_status": "proposed",
+  "publication_review": "passed; measured code/data/workflow unchanged, no .env tracked; core run costs explicitly separated from publication CI"
+}

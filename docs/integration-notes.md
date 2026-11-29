@@ -6,7 +6,7 @@
 
 У L03 upstream виправив customer_id у DIS-002-N, DIS-004-N, DIS-006, DIS-007 та переніс ORD-001 у release. Це окрема версія набору, тому звіти ДЗ11 не використовуються як baseline ДЗ12. Кейси не видаються за власноруч написані; reference-докази не використовуються.
 
-Для CI джерело unit-тестів — власний ДЗ10, коміт fb90dde, без fallback до tests_l11_reference. Стенд зафіксований на 74f1995. Поточний workflow лише smoke: не піднімає live-стенд, не читає API secrets і не викликає doctor.py.
+Для CI джерело unit-тестів — власний ДЗ10, коміт fb90dde, без fallback до tests_l11_reference. Стенд зафіксований на 74f1995. Початковий smoke не піднімав стенд і не читав API secrets. Поточний full workflow піднімає pinned стенд через єдиний ANTHROPIC_API_KEY; doctor.py не викликається, щоб не додавати платні probes.
 
 ## Обмеження планувальника release
 

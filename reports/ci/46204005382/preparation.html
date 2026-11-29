@@ -1,0 +1,19 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><title>ДЗ12 — офлайн-підготовка</title><style>body{font:16px system-ui;max-width:1000px;margin:40px auto;padding:0 20px}pre{background:#f3f5f7;padding:20px;overflow:auto}</style><h1>ДЗ12 · Офлайн-підготовка</h1><p>GitHub smoke: <strong>success</strong>, 20/20 тестів, хеш daily збігається з локальним. <a href="github-smoke.json">Доказ та артефакт</a>.</p><p>20/20 тестів кроків зелені. Dry-run не викликав агента чи суддю. Ollama доступна з eval-контейнера; читався лише список моделей.</p><h2>daily</h2><pre>SET l03  GATE daily  set_hash 473130ffc685
+набір  кейсів  daily  release  агент  суддя
+l03        36     36        0     36      0
+разом      36     36        0     36      0
+unit-тести L11: manual — 20, generated — 32
+нічого не викликано
+
+ Container paypilot-hw12-eval-run-9952a06e5ab1 Creating 
+ Container paypilot-hw12-eval-run-9952a06e5ab1 Created 
+</pre><h2>release</h2><pre>SET l03  GATE release  set_hash 98ca5238d7c8
+набір  кейсів  daily  release  агент  суддя
+l03         7      0        7     41     25
+разом       7      0        7     41     25
+unit-тести L11: manual — 20, generated — 32
+нічого не викликано
+
+ Container paypilot-hw12-eval-run-e391d7c5c7f2 Creating 
+ Container paypilot-hw12-eval-run-e391d7c5c7f2 Created 
+</pre><p><a href="offline-step-tests.xml">JUnit</a> · <a href="ollama-connectivity.json">Ollama inventory</a></p></html>

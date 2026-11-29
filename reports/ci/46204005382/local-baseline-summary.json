@@ -1,0 +1,14 @@
+{
+  "record": "run-20261128T221947Z.json",
+  "provider": "anthropic",
+  "agent_model": "claude-haiku-5-5",
+  "passed": 36,
+  "failed": 0,
+  "errors": 0,
+  "elapsed_seconds": 148.5,
+  "tokens_total": 286123,
+  "cost_usd": 0.0157,
+  "trace_files_checked": 36,
+  "remaining_authorized_budget_usd": 0.1843,
+  "billing_reconciliation": "pending end of HW12"
+}

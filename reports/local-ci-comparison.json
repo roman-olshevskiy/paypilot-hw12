@@ -1,0 +1,42 @@
+{
+  "local": "reports/run-20261128T221947Z.json",
+  "ci": "reports/ci/46196654933/run-20261128T222707Z.json",
+  "fields": {
+    "prompt_version": {
+      "local": "base.v1",
+      "ci": "base.v1",
+      "equal": true
+    },
+    "set_hash": {
+      "local": "473130ffc685",
+      "ci": "473130ffc685",
+      "equal": true
+    },
+    "profile": {
+      "local": "clean",
+      "ci": "clean",
+      "equal": true
+    },
+    "judge_model": {
+      "local": "not-used",
+      "ci": "not-used",
+      "equal": true
+    },
+    "rubric_version": {
+      "local": "rubric.v1",
+      "ci": "rubric.v1",
+      "equal": true
+    },
+    "elapsed": {
+      "local": 148.5,
+      "ci": 133.4,
+      "equal": false
+    }
+  },
+  "conditions_match": true,
+  "matching_fields": 5,
+  "verdict_changes": [],
+  "compare_exit_code": 0,
+  "run_url": "https://github.com/roman-olshevskiy/paypilot-hw12/actions/runs/46196654933",
+  "artifact_id": 15284201632
+}

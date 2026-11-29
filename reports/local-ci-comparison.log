@@ -1,0 +1,13 @@
+Порівняння прогонів
+------------------------------------------------------------------------
+prompt_version     base.v1              base.v1              SAME
+set_hash           473130ffc685         473130ffc685         SAME
+profile            clean                clean                SAME
+judge_model        not-used             not-used             SAME
+rubric_version     rubric.v1            rubric.v1            SAME
+elapsed            148.5                133.4                DIFF
+
+Кейси зі зміненим вердиктом:
+  Немає змін вердиктів
+
+Висновок: COMPARABLE

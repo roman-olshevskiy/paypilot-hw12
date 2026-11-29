@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "rule_branch": "main",
+  "required_context": "daily",
+  "required_app": "GitHub Actions",
+  "configuration_source": "user screenshots and confirmation",
+  "screenshots": [
+    "required-daily.png",
+    "main-rule.png"
+  ],
+  "user_instructions_confirmed": "PR required, daily status check, no admin bypass; force push/deletion disabled",
+  "administration_api_read": "403 Resource not accessible by integration",
+  "runtime_blocking_test": {
+    "pr": 2,
+    "run_id": 46203952725,
+    "daily": "failure",
+    "mergeable_state": "blocked",
+    "closed_without_merge": true,
+    "main_has_no_d19": true
+  },
+  "scope_note": "screenshots show required daily and saved main rule; individual admin-bypass value is user-confirmed, not independently read via API"
+}
